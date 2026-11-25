@@ -42,8 +42,8 @@ export const expertise = [
   },
   {
     "id": "film",
-    "image": "images/fields/05-1.png",
-    "imageAlt": "Black-and-white still from Preface featuring a woman outdoors",
+    "image": "images/fields/attention-seesaw.png",
+    "imageAlt": "Two hand-drawn characters on a tilted seesaw in The Cost of Attention",
     "short": "Film",
     "title": "Film & Visual Media",
     "subtitle": "Filming  /  Lighting  /  Editing  /  Motion",
