@@ -42,9 +42,16 @@
   font-size: .7em;
 }
 .writing-page {
-  max-width: 760px;
+  max-width: 960px;
+  margin-inline: auto;
+}
+.writing-page .page-heading,
+#selected-writing {
+  text-align: center;
 }
 .writing-page .intro {
+  max-width: 680px;
+  margin-inline: auto;
   line-height: 1.6;
 }
 .writing-back {
@@ -55,8 +62,16 @@
   text-decoration: underline;
 }
 .writing-work {
-  padding: 26px 0;
-  border-bottom: 1px solid var(--line);
+  margin-top: 24px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--line);
+}
+.writing-work:nth-of-type(odd) {
+  background: #f0f1ed;
+}
+.writing-work:hover,
+.writing-work:focus-within {
+  border-color: var(--accent);
 }
 .writing-work h3 {
   font-size: clamp(21px, 3vw, 28px);
@@ -73,5 +88,6 @@
 .writing-destinations {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   column-gap: 24px;
 }
