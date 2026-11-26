@@ -18,3 +18,60 @@
 .field-image--writing img{object-fit:cover;object-position:top}
 .field-image--film img{object-fit:cover}
 @media(max-width:760px){.field-image{margin-top:18px}}
+
+.expertise-card--linked {
+  position: relative;
+  isolation: isolate;
+}
+.expertise-card--linked:hover,
+.expertise-card--linked:focus-within {
+  border-color: var(--accent);
+}
+.expertise-card-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.expertise-card--linked .evidence a {
+  position: relative;
+  z-index: 1;
+}
+.expertise-card-link span,
+.writing-work h3 span {
+  color: var(--accent);
+  font-size: .7em;
+}
+.writing-page {
+  max-width: 760px;
+}
+.writing-page .intro {
+  line-height: 1.6;
+}
+.writing-back {
+  color: var(--accent);
+  font-size: 13px;
+}
+.writing-back:hover {
+  text-decoration: underline;
+}
+.writing-work {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.writing-work h3 {
+  font-size: clamp(21px, 3vw, 28px);
+  line-height: 1.3;
+}
+.writing-meta {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.writing-work .project-description {
+  margin-bottom: 0;
+}
+.writing-destinations {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
