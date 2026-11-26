@@ -38,7 +38,7 @@ export const expertise = [
     "title": "Writing & Editorial",
     "subtitle": "Personal Essays / Travel Writing / Interviews & Portraits",
     "approach": "Starting from lived experiences, scenes, and conversations, I use writing and revision to reflect on personal feelings and understand other people’s experiences and choices.",
-    "practice": "Through River, I curate personal essays, diary entries, travel writing, and accounts of people and conversations, presenting Chinese originals alongside English translations in themed collections. My editorial work includes selecting pieces, removing repetition, refining structure and wording, checking quotations, and adding notes. English translations are produced by ChatGPT, reviewed by me before publication, and credited on each page."
+    "practice": "I share my writing in two places. River is my literary portfolio, where I collect personal essays, travel pieces, and work drawn from encounters and conversations. In these pieces, I pay close attention to the rhythm of the narrative, the texture of the language, and how people and places come to life on the page. On Medium, I publish essays that explore ideas. I often start with a question or an observation, then work through my thinking, examine my assumptions, and try to see the same question from different angles."
   },
   {
     "id": "film",

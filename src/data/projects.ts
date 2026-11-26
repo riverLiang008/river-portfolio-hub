@@ -74,6 +74,7 @@ export const links = {
   sstm: 'https://riverliang008.github.io/river-writings/en/literature/thought-experiments/editions/selected-v1/sstm',
   ad: 'https://riverliang008.github.io/river-writings/en/literature/thought-experiments/editions/selected-v1/ad',
   river: 'https://riverliang008.github.io/river-writings/en/',
+  medium: 'https://medium.com/@houliang008',
   blueBicycle: 'https://riverliang008.github.io/river-writings/en/literature/a-cloud/editions/selected-v1/blue-bicycle',
   thoughtAndThought: 'https://riverliang008.github.io/river-writings/en/literature/a-cloud/editions/selected-v1/thought-and-thought',
   preface: 'https://youtu.be/y1BpnuOXIq0?si=qs_LqmgKhi8ibEox',
