@@ -47,11 +47,10 @@
 }
 .writing-page .page-heading,
 #selected-writing {
-  text-align: center;
+  text-align: left;
 }
 .writing-page .intro {
   max-width: 680px;
-  margin-inline: auto;
   line-height: 1.6;
 }
 .writing-back {
