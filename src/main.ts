@@ -1,23 +1,38 @@
 import './styles.css';
 import { expertise } from './data/expertise';
 import { writing } from './data/writing';
-import { projects, profile, links } from './data/projects';
+import { profile, links } from './data/projects';
+
+import { work } from './data/work';
 
 const pages = ['home', 'work', 'about', 'contact', 'writing'] as const;
 type Page = typeof pages[number];
 const labels: Record<Page, string> = { home: 'Home', work: 'Work', about: 'About', contact: 'Contact', writing: writing.title };
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-function projectList() {
-  return `<div class="project-list">${projects.map((p, i) => `<article class="project" aria-labelledby="${p.id}">
-    <span class="project-number">0${i + 1}</span>
-    <div><p class="eyebrow">${escape(p.type)}</p><h3 id="${p.id}">${escape(p.title)}</h3>
-    <p class="project-description project-description-en" lang="en">${escape(p.descriptionEn)}</p>
-    <p class="project-description project-description-zh" lang="zh-CN">${escape(p.description)}</p>
-    ${p.citation ? `<p class="citation">${escape(p.citation)}</p>` : ''}
-    <ul class="tags" aria-label="主题">${p.tags.map(t => `<li>${escape(t)}</li>`).join('')}</ul></div>
-    <div class="project-meta"><span>${escape(p.status)}</span>${p.url ? `<a class="text-link" href="${escape(p.url)}">${escape(p.urlLabel ?? '阅读预印本')} <span aria-hidden="true">↗</span></a>` : ''}${(p.resources ?? []).map(resource => `<a class="text-link" href="${escape(resource.url)}">${escape(resource.label)} ↗</a>`).join('')}</div>
-  </article>`).join('')}</div>`;
+function workPage(): string {
+  return `<section class="work-page" lang="en" aria-labelledby="work-heading">
+    <header class="page-heading">
+      <h1 id="work-heading">Work</h1>
+      ${work.intro.map(paragraph => `<p class="intro">${escape(paragraph)}</p>`).join('')}
+    </header>
+    <div class="expertise-list">
+      ${work.works.map(project => `<article class="expertise-card" id="${project.id}" aria-labelledby="work-${project.id}">
+        <div class="field-heading">
+          <p class="eyebrow">${escape(project.category)}</p>
+          <h2 id="work-${project.id}">${escape(project.title)}</h2>
+          <div class="field-image"><img src="${import.meta.env.BASE_URL}${escape(project.image)}" alt="" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="field-body">
+          <div>${project.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>
+          <div class="work-links">
+            <h3>Links</h3>
+            <ul class="evidence">${project.links.map(link => `<li>${link.url ? `<a href="${escape(link.url)}">${escape(link.label)} <span aria-hidden="true">&#8599;</span></a>` : escape(link.label)}</li>`).join('')}</ul>
+          </div>
+        </div>
+      </article>`).join('')}
+    </div>
+  </section>`;
 }
 
 function projectCards() {
@@ -52,7 +67,7 @@ function writingPage(): string {
 function content(page: Page): string {
   if (page === 'writing') return writingPage();
   if (page === 'home') return `<div class="editorial-top" lang="en"><section class="hero"><p class="eyebrow">INDEPENDENT WORK / PRACTICE</p><h1>One thing leads to another.</h1><p class="intro">Exploring ideas through engineering, research, writing, and film.<br>A collection of projects, working methods, and experiments.</p></section><section class="selected-work" aria-labelledby="selected-heading"><h2 class="eyebrow" id="selected-heading">SELECTED WORK</h2>${projectCards()}</section><section class="expertise-intro" aria-labelledby="expertise-heading"><p class="eyebrow">EXPERTISE / CAPABILITIES & PRACTICE</p><h2 id="expertise-heading">What I do.</h2><p>Approach, practical experience, and selected evidence across five fields.</p><nav class="jump-links" aria-label="Expertise fields">${expertise.map((e,i)=>`<a href="#home/${e.id}">0${i+1} ${escape(e.short)}</a>`).join('')}</nav></section></div><section class="expertise-list" lang="en" aria-label="Capabilities and practice">${expertise.map((e,i)=>`<article class="expertise-card${e.id === 'writing' ? ' expertise-card--linked' : ''}" id="${e.id}"><div class="field-heading"><p class="eyebrow">0${i+1} / FIELD</p><h3>${e.id === 'writing' ? `<a class="expertise-card-link" href="#writing">${escape(e.title)} <span aria-hidden="true">→</span></a>` : escape(e.title)}</h3><p>${escape(e.subtitle)}</p><div class="field-image field-image--${e.id}"><img src="${import.meta.env.BASE_URL}${escape(e.image)}" alt="${escape(e.imageAlt)}" loading="lazy" decoding="async"></div></div><div class="field-body"><div><h4>APPROACH</h4><p>${escape(e.approach)}</p></div><div><h4>PRACTICE</h4>${e.practice.split('\n\n').map(paragraph => `<p>${escape(paragraph).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</p>`).join('')}</div><div><h4>EVIDENCE</h4><p class="evidence">${i===0 ? `<a href="${escape(links.linkedin)}">LinkedIn ↗</a><a href="${escape(links.odysseyDemo)}">Odyssey Demo ↗</a><a href="${escape(links.odyssey)}">Odyssey Docs ↗</a>` : i===1 ? `<a href="${escape(links.odysseyMark)}">Odyssey Mark ↗</a><a href="${escape(links.figma)}">Odyssey UI · Figma ↗</a><a href="${escape(links.portfolioDesign)}">Portfolio · Design Walkthrough ↗</a>` : i===4 ? `<a href="${escape(links.preface)}">Preface | Short Film &#8599;</a><a href="${escape(links.costOfAttention)}">The Cost of Attention | Animation &#8599;</a><a href="${escape(links.films)}">YouTube Channel ↗</a>` : i===2 ? `<a href="${escape(links.research)}">Research ↗</a><a href="${escape(links.sstm)}">SSTM ↗</a><a href="${escape(links.ad)}">AD ↗</a>` : i===3 ? `<a href="${escape(links.medium)}">Medium ↗</a><a href="${escape(links.river)}">River — Writing Archive ↗</a>` : `<a href="${escape(links.odyssey)}">Odyssey Docs ↗</a><a href="${escape(links.odysseyDemo)}">Demo ↗</a>`}</p></div></div></article>`).join('')}</section>`;
-  if (page === 'work') return `<section class="page-heading"><p class="eyebrow">Index / 01</p><h1>Work</h1><p class="intro">设计、研究与写作。</p></section><section aria-label="项目索引">${projectList()}</section>`;
+  if (page === 'work') return workPage();
   if (page === 'about') return `<section id="about" class="home-section prose" lang="en" aria-labelledby="about-heading"><h2 id="about-heading">A little about me.</h2><p>I'm River, a software developer with a background in software engineering and information system. My interests span human–AI interaction, research, literature, and visual storytelling.</p><a class="text-link" href="${escape(links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></section>`;
   return `<section id="contact" class="home-section prose" lang="en" aria-labelledby="contact-heading"><h2 id="contact-heading">Get in touch.</h2><p>For collaborations, research, or just a conversation.</p><ul class="contact-emails" aria-label="Email addresses">${links.emails.map(email => `<li><a class="text-link" href="mailto:${escape(email)}">${escape(email)} ↗</a></li>`).join('')}</ul><a class="text-link" href="${escape(links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></section>`;
 }
