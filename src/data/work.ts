@@ -95,12 +95,12 @@ export const work = {
       ],
       "links": [
         {
-          "label": "Worldbuilding Documentation ? Ongoing",
-          "url": null
+          "label": "Worldbuilding Documentation",
+          "url": "https://medium.com/@houliang008/planet-gigi-gigi-33f63c9655f1"
         },
         {
-          "label": "Animation Series ? Ongoing",
-          "url": null
+          "label": "Animation Series",
+          "url": "https://youtube.com/playlist?list=PLORVecO4nZ4E&si=t8qhWJel_6W-9jER"
         }
       ]
     },
