@@ -49,22 +49,25 @@ export const work = {
       ]
     },
     {
-      "id": "medium",
-      "title": "Medium",
-      "category": "Philosophy · Society · Essays",
+      "id": "the-cost-of-connection",
+      "title": "The Cost of Connection",
+      "subtitle": "On Need, Attention, and Love",
+      "category": "Philosophy · Human Relationships · Ethics",
       "image": "images/work/needed.png",
       "paragraphs": [
-        "A collection of English-language essays exploring questions about individual freedom, social structures, inequality, self-worth, and meaning.",
-        "The essays often begin with everyday observations and develop into broader reflections on the conditions of human life."
+        "An independent philosophical essay series exploring human relationships, individual agency, and ethical responsibility.",
+        "Through questions of need, attention, and love, the series examines how people influence one another, how costs and responsibilities are distributed, and how we can remain independent while forming meaningful connections."
+      ],
+      "essays": [
+        "The Cost of Being Needed",
+        "The Cost of Attention",
+        "The Cost of Being Loved",
+        "The Cost of Loving the Other (In development)"
       ],
       "links": [
         {
-          "label": "Medium Profile",
-          "url": "https://medium.com/@houliang008"
-        },
-        {
-          "label": "Selected Essays",
-          "url": "https://medium.com/@houliang008/ai-and-the-unequal-starting-point-5d72460ad0ab"
+          "label": "Read the Series",
+          "url": "https://medium.com/@houliang008/list/the-cost-of-connection-57ad1706d179"
         }
       ]
     },

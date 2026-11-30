@@ -38,6 +38,10 @@
   font-size: 29px;
   line-height: 1.35;
 }
+.work-subtitle {
+  margin-top: 6px;
+  color: var(--muted);
+}
 .work-page .field-body {
   align-content: start;
   gap: 24px;
@@ -47,11 +51,17 @@
   font-size: 12px;
   color: var(--accent);
 }
-.work-links ul {
+.work-links ul,
+.work-essays {
   margin: 0;
   padding: 0;
   list-style: none;
   font-size: 14px;
+}
+.work-essays {
+  display: grid;
+  gap: 6px;
+  line-height: 1.6;
 }
 .work-links li {
   color: var(--muted);

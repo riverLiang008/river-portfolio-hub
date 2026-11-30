@@ -21,10 +21,15 @@ function workPage(): string {
         <div class="field-heading">
           <p class="eyebrow">${escape(project.category)}</p>
           <h2 id="work-${project.id}">${escape(project.title)}</h2>
+          ${project.subtitle ? `<p class="work-subtitle"><em>${escape(project.subtitle)}</em></p>` : ''}
           <div class="field-image"><img src="${import.meta.env.BASE_URL}${escape(project.image)}" alt="" loading="lazy" decoding="async"></div>
         </div>
         <div class="field-body">
           <div>${project.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>
+          ${project.essays ? `<div class="work-links">
+            <h3>Essays</h3>
+            <ol class="work-essays" role="list">${project.essays.map((essay, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')} — </span>${escape(essay)}</li>`).join('')}</ol>
+          </div>` : ''}
           <div class="work-links">
             <h3>Links</h3>
             <ul class="evidence">${project.links.map(link => `<li>${link.url ? `<a href="${escape(link.url)}">${escape(link.label)} <span aria-hidden="true">&#8599;</span></a>` : escape(link.label)}</li>`).join('')}</ul>
@@ -73,8 +78,9 @@ function content(page: Page): string {
 }
 
 function render(focus = false) {
-  const [hash, projectId] = location.hash.slice(1).split('/');
+  const [hash, sectionId] = location.hash.slice(1).split('/');
   const page: Page = pages.includes(hash as Page) ? hash as Page : 'home';
+  const projectId = page === 'work' && sectionId === 'medium' ? 'the-cost-of-connection' : sectionId;
   document.title = `${labels[page]} — ${profile.name}`;
   document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : ''}"><header class="site-header"><a class="wordmark" href="#home"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="主导航">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page)}</main><footer lang="en"><span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span><a href="#contact">CONTACT ↗</a></footer></div>`;
   if (focus) {
