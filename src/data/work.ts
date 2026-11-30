@@ -62,7 +62,7 @@ export const work = {
         "The Cost of Being Needed",
         "The Cost of Attention",
         "The Cost of Being Loved",
-        "The Cost of Loving the Other (In development)"
+        "The Cost of Loving the Other"
       ],
       "links": [
         {
