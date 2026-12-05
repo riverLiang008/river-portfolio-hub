@@ -16,6 +16,10 @@ function workPage(): string {
       <div class="studio-title">
         <p class="eyebrow">INDEPENDENT STUDIO</p>
         <h1 id="work-heading">River’s Studio</h1>
+        <div class="studio-positioning">
+          <p><em>Serious thinking. Free exploration. Playful expression.</em></p>
+          <p lang="zh-CN">严肃的思想，自由的探索，轻盈的表达。</p>
+        </div>
       </div>
       <div class="studio-mark" aria-hidden="true"></div>
       <div class="studio-intro">

@@ -64,6 +64,17 @@
 .studio-title h1 {
   font-size: clamp(34px, 4.2vw, 60px);
 }
+.studio-positioning {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #89929a;
+  color: #e3e5e3;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.studio-positioning p + p {
+  margin-top: 5px;
+}
 .studio-mark {
   position: absolute;
   z-index: -1;
@@ -124,6 +135,11 @@
     left: var(--studio-gutter);
     right: 10px;
     font-size: 10px;
+  }
+  .studio-positioning {
+    margin-top: 12px;
+    padding-top: 9px;
+    font-size: 12px;
   }
   .studio-mark {
     inset: 0 0 auto;
