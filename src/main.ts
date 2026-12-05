@@ -7,16 +7,23 @@ import { work } from './data/work';
 
 const pages = ['home', 'work', 'about', 'contact', 'writing'] as const;
 type Page = typeof pages[number];
-const labels: Record<Page, string> = { home: 'Home', work: 'Work', about: 'About', contact: 'Contact', writing: writing.title };
+const labels: Record<Page, string> = { home: 'Home', work: 'Studio', about: 'About', contact: 'Contact', writing: writing.title };
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 function workPage(): string {
   return `<section class="work-page" lang="en" aria-labelledby="work-heading">
-    <header class="page-heading">
-      <h1 id="work-heading">Work</h1>
-      ${work.intro.map(paragraph => `<p class="intro">${escape(paragraph)}</p>`).join('')}
+    <header class="studio-hero">
+      <div class="studio-title">
+        <p class="eyebrow">INDEPENDENT STUDIO</p>
+        <h1 id="work-heading">River’s Studio</h1>
+      </div>
+      <div class="studio-mark" aria-hidden="true"></div>
+      <div class="studio-intro">
+        <p class="intro">I’m River Liang. At my independent studio, I start with a question and explore it through engineering, design, writing, and film.</p>
+        <a href="#work/projects">Explore studio projects <span aria-hidden="true">↓</span></a>
+      </div>
     </header>
-    <div class="expertise-list">
+    <div class="expertise-list" id="projects">
       ${work.works.map(project => `<article class="expertise-card" id="${project.id}" aria-labelledby="work-${project.id}">
         <div class="field-heading">
           <p class="eyebrow">${escape(project.category)}</p>
@@ -81,8 +88,8 @@ function render(focus = false) {
   const [hash, sectionId] = location.hash.slice(1).split('/');
   const page: Page = pages.includes(hash as Page) ? hash as Page : 'home';
   const projectId = page === 'work' && sectionId === 'medium' ? 'the-cost-of-connection' : sectionId;
-  document.title = `${labels[page]} — ${profile.name}`;
-  document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : ''}"><header class="site-header"><a class="wordmark" href="#home"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="主导航">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page)}</main><footer lang="en"><span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span><a href="#contact">CONTACT ↗</a></footer></div>`;
+  document.title = `${page === 'work' ? 'River’s Studio' : labels[page]} — ${profile.name}`;
+  document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : page === 'work' ? 'is-studio' : ''}"><header class="site-header"><a class="wordmark" href="#home"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="Main navigation">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page)}</main><footer lang="en"><span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span><a href="#contact">CONTACT ↗</a></footer></div>`;
   if (focus) {
     document.querySelector<HTMLElement>('#main')!.focus();
     const target = page === 'about' || page === 'contact' ? document.getElementById(page) : (page === 'work' || page === 'home') && projectId ? document.getElementById(projectId) : null;

@@ -1,8 +1,4 @@
 export const work = {
-  "intro": [
-    "An ongoing collection of my independent work across technology, design, writing, and visual media.",
-    "These works take different forms, but they share a common starting point: curiosity about the world and a desire to explore ideas through creation."
-  ],
   "works": [
     {
       "id": "odyssey",
