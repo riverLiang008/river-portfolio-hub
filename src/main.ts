@@ -13,6 +13,16 @@ const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;'
 function workPage(): string {
   return `<section class="work-page" lang="en" aria-labelledby="work-heading">
     <header class="studio-hero">
+      <div class="studio-notice">
+        <button class="studio-notice-toggle" type="button" aria-label="Intellectual Property" aria-expanded="false" aria-controls="studio-ip"><span aria-hidden="true">!</span></button>
+        <section class="studio-notice-panel" id="studio-ip" aria-labelledby="studio-ip-heading" hidden>
+          <h2 id="studio-ip-heading">Intellectual Property</h2>
+          <p>River Studio is an independent creative and research initiative founded by River.</p>
+          <p>Unless otherwise stated, the original works presented on this website remain the intellectual property of their respective creators and rights holders.</p>
+          <p>Public access to these works does not imply permission for reproduction, redistribution, adaptation, or commercial use, except as permitted by applicable law or an expressly granted license.</p>
+          <p>For licensing, collaboration, or other inquiries, please contact the creator.</p>
+        </section>
+      </div>
       <div class="studio-title">
         <p class="eyebrow">INDEPENDENT STUDIO</p>
         <h1 id="work-heading">River’s Studio</h1>
@@ -88,12 +98,39 @@ function content(page: Page): string {
   return `<section id="contact" class="home-section prose" lang="en" aria-labelledby="contact-heading"><h2 id="contact-heading">Get in touch.</h2><p>For collaborations, research, or just a conversation.</p><ul class="contact-emails" aria-label="Email addresses">${links.emails.map(email => `<li><a class="text-link" href="mailto:${escape(email)}">${escape(email)} ↗</a></li>`).join('')}</ul><a class="text-link" href="${escape(links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></section>`;
 }
 
+function bindStudioNotice() {
+  const notice = document.querySelector<HTMLElement>('.studio-notice')!;
+  const button = notice.querySelector<HTMLButtonElement>('button')!;
+  const panel = notice.querySelector<HTMLElement>('.studio-notice-panel')!;
+  let pinned = false;
+
+  const setOpen = (open: boolean) => {
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  };
+  notice.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') setOpen(true);
+  });
+  notice.addEventListener('pointerleave', () => {
+    if (!pinned) setOpen(false);
+  });
+  button.addEventListener('click', () => {
+    pinned = !pinned;
+    setOpen(pinned);
+  });
+  notice.addEventListener('studio-notice-dismiss', () => {
+    pinned = false;
+    setOpen(false);
+  });
+}
+
 function render(focus = false) {
   const [hash, sectionId] = location.hash.slice(1).split('/');
   const page: Page = pages.includes(hash as Page) ? hash as Page : 'home';
   const projectId = page === 'work' && sectionId === 'medium' ? 'the-cost-of-connection' : sectionId;
   document.title = `${page === 'work' ? 'River’s Studio' : labels[page]} — ${profile.name}`;
-  document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : page === 'work' ? 'is-studio' : ''}"><header class="site-header"><a class="wordmark" href="#home"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="Main navigation">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page)}</main><footer lang="en"><span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span><a href="#contact">CONTACT ↗</a></footer></div>`;
+  document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : page === 'work' ? 'is-studio' : ''}"><header class="site-header"><a class="wordmark" href="#home"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="Main navigation">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page)}</main><footer lang="en">${page === 'work' ? '<p class="studio-copyright">&copy; 2026 River. All rights reserved.<br>River Studio is an independent creative and research initiative.</p>' : ''}<span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span><a href="#contact">CONTACT ↗</a></footer></div>`;
+  if (page === 'work') bindStudioNotice();
   if (focus) {
     document.querySelector<HTMLElement>('#main')!.focus();
     const target = page === 'about' || page === 'contact' ? document.getElementById(page) : (page === 'work' || page === 'home') && projectId ? document.getElementById(projectId) : null;
@@ -104,6 +141,17 @@ function render(focus = false) {
     } else window.scrollTo(0, 0);
   }
 }
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    document.querySelector('.studio-notice')?.dispatchEvent(new Event('studio-notice-dismiss'));
+  }
+});
+document.addEventListener('click', event => {
+  const notice = document.querySelector('.studio-notice');
+  if (notice && !notice.contains(event.target as Node)) {
+    notice.dispatchEvent(new Event('studio-notice-dismiss'));
+  }
+});
 window.addEventListener('hashchange', () => {
   // Skip-link targets must keep their native focus behavior.
   if (location.hash !== '#main') render(true);
