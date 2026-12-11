@@ -107,7 +107,7 @@ export const work = {
       "id": "films",
       "title": "Film",
       "category": "Filmmaking · Visual Storytelling",
-      "image": "images/work/05-3.jpg",
+      "image": "images/work/preface-studio-poster.png",
       "paragraphs": [
         "Independent experiments in filmmaking, including short films and behind-the-scenes documentaries.",
         "These works explore storytelling through writing, performance, visual composition, and moving images."
