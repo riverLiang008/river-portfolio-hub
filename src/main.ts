@@ -73,7 +73,7 @@ function workPage(projectId?: string): string {
 function writingPage(): string {
   return `<section class="writing-page" lang="en" aria-labelledby="writing-heading">
     <header class="page-heading">
-      <a class="writing-back" href="#home/writing">← Writing &amp; Editorial</a>
+      <a class="writing-back" href="${import.meta.env.DEV ? '#capabilities/writing' : '#work'}">← Writing &amp; Editorial</a>
       <h1 id="writing-heading">${escape(writing.title)}</h1>
       <p class="intro">${escape(writing.intro)}</p>
     </header>
@@ -194,10 +194,13 @@ function bindWorkAlbum() {
 
 function render(focus = false) {
   const [hash, sectionId] = location.hash.slice(1).split('/');
-  const page: Page = hash === 'contact' ? 'about' : pages.includes(hash as Page) ? hash as Page : 'home';
+  const page: Page = hash === 'capabilities' && import.meta.env.DEV ? 'home'
+    : hash === 'contact' ? 'about'
+    : hash === 'about' || hash === 'writing' ? hash
+    : 'work';
   const projectId = page === 'work' && sectionId === 'medium' ? 'the-cost-of-connection' : sectionId;
   document.title = `${page === 'work' ? 'River’s Studio' : labels[page]} — ${profile.name}`;
-  document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : page === 'work' ? 'is-studio' : ''}"><header class="site-header"><a class="wordmark" href="#home"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="Main navigation">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page, projectId)}</main><footer lang="en">${page === 'work' ? '<p class="studio-copyright">&copy; 2026 River. All rights reserved.<br>River Studio is an independent creative and research initiative.</p>' : ''}<span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span></footer></div>`;
+  document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : page === 'work' ? 'is-studio' : ''}"><header class="site-header"><a class="wordmark" href="#work"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="Main navigation">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page, projectId)}</main><footer lang="en">${page === 'work' ? '<p class="studio-copyright">&copy; 2026 River. All rights reserved.<br>River Studio is an independent creative and research initiative.</p>' : ''}<span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span></footer></div>`;
   if (page === 'work') {
     bindStudioNotice();
     bindWorkAlbum();
