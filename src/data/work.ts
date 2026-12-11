@@ -19,6 +19,10 @@ export const work = {
           "url": "https://riverliang008.github.io/odyssey-architecture/"
         },
         {
+          "label": "Mark Design",
+          "url": "https://youtu.be/Fs4bXX7E8uM?si=wUtauLN1xVatVNlm"
+        },
+        {
           "label": "Source Code",
           "url": "https://github.com/riverLiang008/odyssey"
         },
