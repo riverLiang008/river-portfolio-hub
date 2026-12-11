@@ -87,7 +87,7 @@ export const work = {
       "id": "gigi-gigi",
       "title": "GiGi GiGi",
       "category": "Worldbuilding · Animation · Social Observation",
-      "image": "images/work/f001-01-planet.png",
+      "image": "images/work/gigigigi-studio-poster.png",
       "paragraphs": [
         "An original fictional world that explores human society through imaginary creatures, social structures, and systems of classification.",
         "Combining humor, abstraction, and visual storytelling, GiGi GiGi offers another way of looking at the world we live in."
