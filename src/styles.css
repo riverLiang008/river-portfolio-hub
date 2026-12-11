@@ -445,7 +445,7 @@
   gap: clamp(24px, 3vw, 42px);
 }
 .about-figure { margin: 0; }
-.about-poster { aspect-ratio: 4 / 5; background: #e9e6db; }
+.about-poster { display: block; width: 100%; height: auto; }
 .about-figure figcaption {
   margin-top: 16px;
   text-align: center;

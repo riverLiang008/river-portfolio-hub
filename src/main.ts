@@ -97,7 +97,7 @@ function content(page: Page, projectId?: string): string {
     <p class="about-kicker">River / About</p>
     <div class="about-layout">
       <figure class="about-figure">
-        <div class="about-poster" aria-hidden="true"></div>
+        <img class="about-poster" src="${import.meta.env.BASE_URL}images/meet-river-poster.png" alt="Meet River, a collage of ten looks from River's videos" width="960" height="1200" decoding="async">
         <figcaption>All members of River's Studio.</figcaption>
       </figure>
       <div class="about-copy">
