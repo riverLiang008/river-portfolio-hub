@@ -49,7 +49,7 @@ export const work = {
       "title": "The Cost of Connection",
       "subtitle": "On Need, Attention, and Love",
       "category": "Philosophy · Human Relationships · Ethics",
-      "image": "images/work/needed.png",
+      "image": "images/work/the-cost-of-connection-studio-poster.png",
       "paragraphs": [
         "An independent philosophical essay series exploring human relationships, individual agency, and ethical responsibility.",
         "Through questions of need, attention, and love, the series examines how people influence one another, how costs and responsibilities are distributed, and how we can remain independent while forming meaningful connections."
