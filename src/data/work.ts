@@ -68,22 +68,6 @@ export const work = {
       ]
     },
     {
-      "id": "lite",
-      "title": "Lite",
-      "category": "Short Film · Animation · Ideas",
-      "image": "images/work/lite-cover.png",
-      "paragraphs": [
-        "A series of short visual works exploring ideas through narration, live-action footage, typography, and experimental animation.",
-        "Each piece focuses on a particular question, observation, or experience."
-      ],
-      "links": [
-        {
-          "label": "Video Series",
-          "url": "https://youtube.com/playlist?list=PLX8YOon-Na1U&si=Q4whaQ8HH05DpB1P"
-        }
-      ]
-    },
-    {
       "id": "gigi-gigi",
       "title": "GiGi GiGi",
       "category": "Worldbuilding · Animation · Social Observation",
