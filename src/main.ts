@@ -61,7 +61,7 @@ function workPage(projectId?: string): string {
       </div>
       <nav class="work-controls" aria-label="Browse selected works">
         <button type="button" data-step="-1"><span aria-hidden="true">←</span> Previous</button>
-        <div class="work-index">${work.works.map(project => `<button type="button" data-project="${project.id}" aria-label="${escape(project.title)}" aria-current="${project.id === selected}"></button>`).join('')}</div>
+        <div class="work-index">${work.works.map(project => `<button type="button" data-project="${project.id}" aria-current="${project.id === selected}">${escape(project.title)}</button>`).join('')}</div>
         <button type="button" data-step="1">Next <span aria-hidden="true">→</span></button>
       </nav>
       <p class="work-announcement" role="status"></p>
