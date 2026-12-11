@@ -4,7 +4,7 @@ export const work = {
       "id": "odyssey",
       "title": "Odyssey",
       "category": "Technology · System Design · Engineering",
-      "image": "images/fields/01-2.png",
+      "image": "images/work/odyssey-blueprint-poster.png",
       "paragraphs": [
         "An independent AI agent studio project exploring how complex agent systems can be understood, designed, and built.",
         "Odyssey brings together conceptual research, system architecture, interaction design, and software development."
