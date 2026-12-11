@@ -105,9 +105,9 @@ function content(page: Page, projectId?: string): string {
         <p>Software engineer, independent creator, and the person behind River's Studio.</p>
         <p>I work across technology, literature, design and visual storytelling.</p>
         <ul class="about-links">
-          <li><a href="${escape(links.linkedin)}">LinkedIn <span aria-hidden="true">?</span></a></li>
-          <li><a href="https://www.youtube.com/@riverriver4210">YouTube <span aria-hidden="true">?</span></a></li>
-          <li><a href="mailto:houliang008@gmail.com">Contact <span aria-hidden="true">?</span></a></li>
+          <li><a href="${escape(links.linkedin)}">LinkedIn <span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="https://www.youtube.com/@riverriver4210">YouTube <span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="mailto:houliang008@gmail.com">Contact <span aria-hidden="true">&#8599;</span></a></li>
         </ul>
       </div>
     </div>
