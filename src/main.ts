@@ -11,7 +11,8 @@ type Page = typeof pages[number];
 const labels: Record<Page, string> = { home: 'Home', work: 'Studio', about: 'About', contact: 'Contact', writing: writing.title };
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-function workPage(): string {
+function workPage(projectId?: string): string {
+  const selected = work.works.some(project => project.id === projectId) ? projectId : work.works[0].id;
   return `<section class="work-page" lang="en" aria-labelledby="work-heading">
     <header class="studio-hero">
       <div class="studio-notice">
@@ -38,15 +39,14 @@ function workPage(): string {
         <a href="#work/projects">Explore studio projects <span aria-hidden="true">↓</span></a>
       </div>
     </header>
-    <div class="expertise-list" id="projects">
-      ${work.works.map(project => `<article class="expertise-card" id="${project.id}" aria-labelledby="work-${project.id}">
-        <div class="field-heading">
-          <p class="eyebrow">${escape(project.category)}</p>
+    <section class="work-album" id="projects" aria-label="Selected works">
+      <div class="work-spreads">
+      ${work.works.map(project => `<article class="work-spread" id="${project.id}" aria-labelledby="work-${project.id}" ${project.id === selected ? 'data-current' : 'inert'}>
+        <figure class="work-art"><img src="${import.meta.env.BASE_URL}${escape(project.image)}" alt="" decoding="async"></figure>
+        <div class="work-copy">
+          <p class="work-category">${escape(project.category)}</p>
           <h2 id="work-${project.id}">${escape(project.title)}</h2>
           ${project.subtitle ? `<p class="work-subtitle"><em>${escape(project.subtitle)}</em></p>` : ''}
-          <div class="field-image"><img src="${import.meta.env.BASE_URL}${escape(project.image)}" alt="" loading="lazy" decoding="async"></div>
-        </div>
-        <div class="field-body">
           <div>${project.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>
           ${project.essays ? `<div class="work-links">
             <h3>Essays</h3>
@@ -58,7 +58,14 @@ function workPage(): string {
           </div>
         </div>
       </article>`).join('')}
-    </div>
+      </div>
+      <nav class="work-controls" aria-label="Browse selected works">
+        <button type="button" data-step="-1"><span aria-hidden="true">←</span> Previous</button>
+        <div class="work-index">${work.works.map(project => `<button type="button" data-project="${project.id}" aria-label="${escape(project.title)}" aria-current="${project.id === selected}"></button>`).join('')}</div>
+        <button type="button" data-step="1">Next <span aria-hidden="true">→</span></button>
+      </nav>
+      <p class="work-announcement" role="status"></p>
+    </section>
   </section>`;
 }
 
@@ -82,10 +89,10 @@ function writingPage(): string {
   </section>`;
 }
 
-function content(page: Page): string {
+function content(page: Page, projectId?: string): string {
   if (page === 'writing') return writingPage();
   if (page === 'home') return `<div class="editorial-top" lang="en"><section class="hero"><p class="eyebrow">INDEPENDENT WORK / PRACTICE</p><h1>One thing leads to another.</h1><p class="intro">Exploring ideas through engineering, research, writing, and film.<br>A collection of projects, working methods, and experiments.</p></section><figure class="home-street-sketch"><img src="${homeStreetSketch}" alt="River's hand-drawn sketch of buildings and a city street"></figure><section class="expertise-intro" aria-labelledby="expertise-heading"><p class="eyebrow">EXPERTISE / CAPABILITIES & PRACTICE</p><h2 id="expertise-heading">What I do.</h2><p>Approach, practical experience, and selected evidence across five fields.</p><nav class="jump-links" aria-label="Expertise fields">${expertise.map((e,i)=>`<a href="#home/${e.id}">0${i+1} ${escape(e.short)}</a>`).join('')}</nav></section></div><section class="expertise-list" lang="en" aria-label="Capabilities and practice">${expertise.map((e,i)=>`<article class="expertise-card${e.id === 'writing' ? ' expertise-card--linked' : ''}" id="${e.id}"><div class="field-heading"><p class="eyebrow">0${i+1} / FIELD</p><h3>${e.id === 'writing' ? `<a class="expertise-card-link" href="#writing">${escape(e.title)} <span aria-hidden="true">→</span></a>` : escape(e.title)}</h3><p>${escape(e.subtitle)}</p><div class="field-image field-image--${e.id}"><img src="${import.meta.env.BASE_URL}${escape(e.image)}" alt="${escape(e.imageAlt)}" loading="lazy" decoding="async"></div></div><div class="field-body"><div><h4>APPROACH</h4><p>${escape(e.approach)}</p></div><div><h4>PRACTICE</h4>${e.practice.split('\n\n').map(paragraph => `<p>${escape(paragraph).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</p>`).join('')}</div><div><h4>EVIDENCE</h4><p class="evidence">${i===0 ? `<a href="${escape(links.linkedin)}">LinkedIn ↗</a><a href="${escape(links.odysseyDemo)}">Odyssey Demo ↗</a><a href="${escape(links.odyssey)}">Odyssey Docs ↗</a>` : i===1 ? `<a href="${escape(links.odysseyMark)}">Odyssey Mark ↗</a><a href="${escape(links.figma)}">Odyssey UI · Figma ↗</a><a href="${escape(links.portfolioDesign)}">Portfolio · Design Walkthrough ↗</a>` : i===4 ? `<a href="${escape(links.preface)}">Preface | Short Film &#8599;</a><a href="${escape(links.costOfAttention)}">The Cost of Attention | Animation &#8599;</a><a href="${escape(links.films)}">YouTube Channel ↗</a>` : i===2 ? `<a href="${escape(links.research)}">Research ↗</a><a href="${escape(links.sstm)}">SSTM ↗</a><a href="${escape(links.ad)}">AD ↗</a>` : i===3 ? `<a href="${escape(links.medium)}">Medium ↗</a><a href="${escape(links.river)}">River — Writing Archive ↗</a>` : `<a href="${escape(links.odyssey)}">Odyssey Docs ↗</a><a href="${escape(links.odysseyDemo)}">Demo ↗</a>`}</p></div></div></article>`).join('')}</section>`;
-  if (page === 'work') return workPage();
+  if (page === 'work') return workPage(projectId);
   if (page === 'about') return `<section id="about" class="home-section prose" lang="en" aria-labelledby="about-heading"><h2 id="about-heading">A little about me.</h2><p>I'm River, a software developer with a background in software engineering and information system. My interests span human–AI interaction, research, literature, and visual storytelling.</p><a class="text-link" href="${escape(links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></section>`;
   return `<section id="contact" class="home-section prose" lang="en" aria-labelledby="contact-heading"><h2 id="contact-heading">Get in touch.</h2><p>For collaborations, research, or just a conversation.</p><ul class="contact-emails" aria-label="Email addresses">${links.emails.map(email => `<li><a class="text-link" href="mailto:${escape(email)}">${escape(email)} ↗</a></li>`).join('')}</ul><a class="text-link" href="${escape(links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></section>`;
 }
@@ -116,13 +123,68 @@ function bindStudioNotice() {
   });
 }
 
+function bindWorkAlbum() {
+  const album = document.querySelector<HTMLElement>('.work-album')!;
+  const spreads = Array.from(album.querySelectorAll<HTMLElement>('.work-spread'));
+  const markers = Array.from(album.querySelectorAll<HTMLButtonElement>('[data-project]'));
+  const announcement = album.querySelector<HTMLElement>('[role="status"]')!;
+  let index = spreads.findIndex(spread => spread.hasAttribute('data-current'));
+  const animations = new Set<Animation>();
+
+  function select(next: number, direction: number) {
+    if (next === index) return;
+    for (const animation of animations) animation.cancel();
+    animations.clear();
+    const outgoing = spreads[index];
+    const incoming = spreads[next];
+    outgoing.removeAttribute('data-current');
+    outgoing.inert = true;
+    incoming.setAttribute('data-current', '');
+    incoming.inert = false;
+    markers[index].setAttribute('aria-current', 'false');
+    markers[next].setAttribute('aria-current', 'true');
+    index = next;
+    announcement.textContent = `${work.works[index].title}, ${index + 1} of ${spreads.length}`;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const resting = { opacity: 1, transform: 'none', visibility: 'visible' };
+    for (const [spread, sign] of [[outgoing, -direction], [incoming, direction]] as const) {
+      const offset = { opacity: 0, transform: `translateX(${sign * 24}px) rotateY(${sign * -3}deg)`, visibility: 'visible' };
+      const animation = spread.animate(spread === incoming ? [offset, resting] : [resting, offset],
+        { duration: 420, easing: 'cubic-bezier(.22,.7,.26,1)' });
+      animations.add(animation);
+      animation.onfinish = () => { animations.delete(animation); };
+    }
+  }
+
+  for (const button of album.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+    button.addEventListener('click', () => {
+      const step = Number(button.dataset.step);
+      select((index + step + spreads.length) % spreads.length, step);
+    });
+  }
+  markers.forEach((button, next) => {
+    button.addEventListener('click', () => select(next, Math.sign(next - index)));
+  });
+  album.querySelector('.work-controls')!.addEventListener('keydown', event => {
+    const key = (event as KeyboardEvent).key;
+    if (key !== 'ArrowLeft' && key !== 'ArrowRight') return;
+    event.preventDefault();
+    const step = key === 'ArrowLeft' ? -1 : 1;
+    select((index + step + spreads.length) % spreads.length, step);
+  });
+}
+
 function render(focus = false) {
   const [hash, sectionId] = location.hash.slice(1).split('/');
   const page: Page = pages.includes(hash as Page) ? hash as Page : 'home';
   const projectId = page === 'work' && sectionId === 'medium' ? 'the-cost-of-connection' : sectionId;
   document.title = `${page === 'work' ? 'River’s Studio' : labels[page]} — ${profile.name}`;
-  document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : page === 'work' ? 'is-studio' : ''}"><header class="site-header"><a class="wordmark" href="#home"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="Main navigation">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page)}</main><footer lang="en">${page === 'work' ? '<p class="studio-copyright">&copy; 2026 River. All rights reserved.<br>River Studio is an independent creative and research initiative.</p>' : ''}<span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span><a href="#contact">CONTACT ↗</a></footer></div>`;
-  if (page === 'work') bindStudioNotice();
+  document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : page === 'work' ? 'is-studio' : ''}"><header class="site-header"><a class="wordmark" href="#home"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="Main navigation">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page, projectId)}</main><footer lang="en">${page === 'work' ? '<p class="studio-copyright">&copy; 2026 River. All rights reserved.<br>River Studio is an independent creative and research initiative.</p>' : ''}<span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span><a href="#contact">CONTACT ↗</a></footer></div>`;
+  if (page === 'work') {
+    bindStudioNotice();
+    bindWorkAlbum();
+  }
   if (focus) {
     document.querySelector<HTMLElement>('#main')!.focus();
     const target = page === 'about' || page === 'contact' ? document.getElementById(page) : (page === 'work' || page === 'home') && projectId ? document.getElementById(projectId) : null;
