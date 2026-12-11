@@ -425,3 +425,51 @@
   justify-content: center;
   column-gap: 24px;
 }
+
+.about-page {
+  margin-top: clamp(26px, 5vw, 64px);
+  padding: clamp(18px, 3vw, 32px);
+  background: #f2f1eb;
+  border-radius: 14px;
+}
+.about-kicker {
+  margin-bottom: 24px;
+  font-size: 15px;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.about-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 3vw, 42px);
+}
+.about-figure { margin: 0; }
+.about-poster { aspect-ratio: 4 / 5; background: #e9e6db; }
+.about-figure figcaption {
+  margin-top: 16px;
+  text-align: center;
+  color: #62686b;
+  font-size: 15px;
+}
+.about-copy { min-width: 0; }
+.about-copy h1 { margin-bottom: 18px; font-size: clamp(31px, 3.6vw, 49px); }
+.about-copy p { font-size: clamp(16px, 1.8vw, 22px); line-height: 1.5; }
+.about-copy p + p { margin-top: 14px; }
+.about-links {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+}
+.about-links a {
+  display: inline-flex;
+  gap: .45em;
+  align-items: center;
+  min-height: 48px;
+  font-size: clamp(17px, 1.7vw, 21px);
+}
+.about-links a span { font-size: .8em; }
+@media (max-width: 680px) {
+  .about-layout { grid-template-columns: 1fr; }
+}
