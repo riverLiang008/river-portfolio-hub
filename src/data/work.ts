@@ -32,7 +32,7 @@ export const work = {
       "id": "river",
       "title": "River Writings",
       "category": "Literature · Philosophy · Writing",
-      "image": "images/fields/04-1.png",
+      "image": "images/work/river-writings-studio-poster.png",
       "paragraphs": [
         "A collection of my written works, including fiction, literary essays, and philosophical reflections.",
         "It explores human experience, relationships, freedom, and the ways we understand ourselves and the world."
