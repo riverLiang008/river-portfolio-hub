@@ -123,7 +123,7 @@ export const work = {
       "id": "a-life-that-moves-forward",
       "title": "A Life That Moves Forward",
       "category": "Documentary · Personal Exploration",
-      "image": "images/work/life.png",
+      "image": "images/work/a-life-that-moves-forward-studio-poster.png",
       "paragraphs": [
         "An ongoing documentary series recording a period of transition in my life.",
         "Rather than telling a story whose ending is already known, the series documents experiences, decisions, uncertainties, and reflections as they unfold."
