@@ -23,6 +23,10 @@ export const work = {
           "url": "https://youtu.be/Fs4bXX7E8uM?si=wUtauLN1xVatVNlm"
         },
         {
+          "label": "UI Design",
+          "url": "https://www.figma.com/design/P3EF9io2DhyhwkNYBVqB5Z/Odyssey-Design?node-id=1-2&t=pzBa6nCCO7sc3Juo-0"
+        },
+        {
           "label": "Source Code",
           "url": "https://github.com/riverLiang008/odyssey"
         },
