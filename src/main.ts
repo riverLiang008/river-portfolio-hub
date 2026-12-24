@@ -48,9 +48,9 @@ function workPage(projectId?: string): string {
           <h2 id="work-${project.id}">${escape(project.title)}</h2>
           ${project.subtitle ? `<p class="work-subtitle"><em>${escape(project.subtitle)}</em></p>` : ''}
           <div>${project.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>
-          ${project.essays ? `<div class="work-links">
-            <h3>Essays</h3>
-            <ol class="work-essays" role="list">${project.essays.map((essay, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')} — </span>${escape(essay)}</li>`).join('')}</ol>
+          ${project.collections ? `<div class="work-links">
+            <h3>Collections</h3>
+            <ol class="work-essays" role="list">${project.collections.map((collection, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')} — </span>${escape(collection.title)}<br><em>${escape(collection.subtitle)}</em></li>`).join('')}</ol>
           </div>` : ''}
           <div class="work-links">
             <h3>Links</h3>

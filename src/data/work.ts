@@ -54,24 +54,23 @@ export const work = {
     },
     {
       "id": "the-cost-of-connection",
-      "title": "The Cost of Connection",
-      "subtitle": "On Need, Attention, and Love",
-      "category": "Philosophy · Human Relationships · Ethics",
-      "image": "images/work/the-cost-of-connection-studio-poster.png",
+      "title": "River Essays",
+      "subtitle": "On Society, Human Relationships, and the Art of Living",
+      "category": "Philosophy · Society · Human Experience",
+      "image": "images/work/river-essays-studio-poster.png",
       "paragraphs": [
-        "An independent philosophical essay series exploring human relationships, individual agency, and ethical responsibility.",
-        "Through questions of need, attention, and love, the series examines how people influence one another, how costs and responsibilities are distributed, and how we can remain independent while forming meaningful connections."
+        "An independent collection of reflective essays exploring human relationships, social structures, individual agency, and lived experience.",
+        "Drawing on personal experience, literature, technology, and social observation, these essays explore how individuals understand the world, relate to others, and gradually become themselves.",
+        "Rather than following a fixed disciplinary framework, the collection remains open to different questions, perspectives, and forms of inquiry."
       ],
-      "essays": [
-        "The Cost of Being Needed",
-        "The Cost of Attention",
-        "The Cost of Being Loved",
-        "The Cost of Loving the Other"
+      "collections": [
+        { "title": "The Cost of Connection", "subtitle": "On Need, Attention, and Love" },
+        { "title": "On Living and Becoming", "subtitle": "On Experience, Time, and Freedom" }
       ],
       "links": [
         {
-          "label": "Read the Series",
-          "url": "https://medium.com/@houliang008/list/the-cost-of-connection-57ad1706d179"
+          "label": "Read on Medium",
+          "url": "https://medium.com/@houliang008/lists"
         }
       ]
     },
