@@ -37,22 +37,6 @@ export const work = {
       ]
     },
     {
-      "id": "river",
-      "title": "River Writings",
-      "category": "Literature · Philosophy · Writing",
-      "image": "images/work/river-writings-studio-poster.png",
-      "paragraphs": [
-        "A collection of my written works, including fiction, literary essays, and philosophical reflections.",
-        "It explores human experience, relationships, freedom, and the ways we understand ourselves and the world."
-      ],
-      "links": [
-        {
-          "label": "Writing Collection",
-          "url": "https://riverliang008.github.io/river-writings/en/"
-        }
-      ]
-    },
-    {
       "id": "the-cost-of-connection",
       "title": "River Essays",
       "subtitle": "On Society, Human Relationships, and the Art of Living",
@@ -123,6 +107,22 @@ export const work = {
         {
           "label": "Documentary Series",
           "url": "https://youtube.com/playlist?list=PLcopdrb0fj8s&si=I3kg3XmActkEuzPF"
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "title": "River Writings",
+      "category": "Literature · Philosophy · Writing",
+      "image": "images/work/river-writings-studio-poster.png",
+      "paragraphs": [
+        "A collection of my written works, including fiction, literary essays, and philosophical reflections.",
+        "It explores human experience, relationships, freedom, and the ways we understand ourselves and the world."
+      ],
+      "links": [
+        {
+          "label": "Writing Collection",
+          "url": "https://riverliang008.github.io/river-writings/en/"
         }
       ]
     }
