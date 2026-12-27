@@ -298,6 +298,19 @@
   max-height: 100%;
   border-radius: 5% / 4%;
 }
+@media (min-width: 681px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Round the two panel backgrounds so the raised poster can clear the frame. */
+  .work-spread { overflow: visible; }
+  .work-art { border-radius: 7px 0 0 7px; }
+  .work-copy { border-radius: 0 7px 7px 0; }
+  .work-art img {
+    transition: transform 300ms ease-out, box-shadow 300ms ease-out;
+  }
+  .work-art img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 5px rgb(64 123 255 / 18%), 0 0 18px rgb(64 123 255 / 22%);
+  }
+}
 .work-copy {
   display: grid;
   align-content: center;
