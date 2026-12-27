@@ -1,5 +1,6 @@
 import './styles.css';
-import { ArrowUpRight, createElement, type IconNode } from 'lucide';
+import { ArrowUpRight, createElement, Mail, UserRound, type IconNode } from 'lucide';
+import aboutMarkdown from '../assets/ABOUT.md?raw';
 import homeStreetSketch from './assets/home-street-sketch.png';
 import { expertise } from './data/expertise';
 import { writing } from './data/writing';
@@ -20,14 +21,15 @@ function categoryTags(metadata: string): string {
   }).join(' ');
 }
 
-function projectLink(link: { label: string; url?: string; icon: IconNode }): string {
+function iconLink(link: { label: string; url?: string; icon: IconNode }): string {
   const label = escape(link.label);
   if (!link.url) return label;
 
   const href = escape(link.url);
   const icon = createElement(link.icon, { 'aria-hidden': 'true', width: 17, height: 17 });
-  const arrow = createElement(ArrowUpRight, { 'aria-hidden': 'true', width: 13, height: 13, class: 'resource-arrow' });
-  return `<a href="${href}">${icon.outerHTML}<span>${label}</span>${arrow.outerHTML}</a>`;
+  const arrow = link.url.startsWith('mailto:') ? ''
+    : createElement(ArrowUpRight, { 'aria-hidden': 'true', width: 13, height: 13, class: 'resource-arrow' }).outerHTML;
+  return `<a href="${href}">${icon.outerHTML}<span>${label}</span>${arrow}</a>`;
 }
 
 function workPage(projectId?: string): string {
@@ -69,7 +71,7 @@ function workPage(projectId?: string): string {
           <div class="copy-accent">${project.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>
           <div class="work-links work-links--resources">
             <h3>Links</h3>
-            <ul class="evidence">${project.links.map(link => `<li>${projectLink(link)}</li>`).join('')}</ul>
+            <ul class="evidence">${project.links.map(link => `<li>${iconLink(link)}</li>`).join('')}</ul>
           </div>
         </div>
       </article>`).join('')}
@@ -104,29 +106,51 @@ function writingPage(): string {
   </section>`;
 }
 
+// The supplied essay uses a heading, paragraphs, bold text and inline links.
+function aboutPage(): string {
+  const [heading, ...paragraphs] = aboutMarkdown.trim().split(/\r?\n\s*\r?\n/);
+  const title = escape(heading.replace(/^#\s+/, '').replace(/\.$/, ''));
+  const story = paragraphs.map(paragraph => {
+    const text = escape(paragraph)
+      .replace(/\*\*([^*]+)\*\*/g, (_, bold: string) => {
+        // Keep hyphenated words together in the larger closing lines.
+        const words = bold.replace(/\b\w+-\w+\b/g, '<span class="keep-word">$&</span>');
+        return `<strong>${words}</strong>`;
+      })
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
+    return '<p>' + text + '</p>';
+  });
+
+  return `<article class="about-page" lang="en" aria-labelledby="about-heading">
+    <header class="about-header">
+      <div class="about-meta">
+        <p class="eyebrow">RIVER / ABOUT</p>
+        <p><time datetime="2026-12">DECEMBER 2026</time><span aria-hidden="true">·</span>EST. 2026</p>
+      </div>
+      <h1 id="about-heading">${title}<span>.</span></h1>
+      <p class="intro"><em>A note on how River's Studio came to be.</em></p>
+    </header>
+    <div class="about-story">
+      ${story.slice(0, -2).join('')}
+      <div class="about-closing">${story.slice(-2).join('')}</div>
+    </div>
+    <section class="about-contact" aria-labelledby="contact-heading">
+      <div class="about-signoff" aria-hidden="true"><span></span></div>
+      <h2 id="contact-heading">Let's connect.</h2>
+      <p>For collaborations, conversations, or just to say hello.</p>
+      <ul class="about-links">
+        <li>${iconLink({ label: 'LinkedIn', url: links.linkedin, icon: UserRound })}</li>
+        <li>${iconLink({ label: 'Email', url: 'mailto:' + links.emails[0], icon: Mail })}</li>
+      </ul>
+    </section>
+  </article>`;
+}
+
 function content(page: Page, projectId?: string): string {
   if (page === 'writing') return writingPage();
   if (import.meta.env.DEV && page === 'home') return `<div class="editorial-top" lang="en"><section class="hero"><p class="eyebrow">INDEPENDENT WORK / PRACTICE</p><h1>One thing leads to another.</h1><p class="intro">Exploring ideas through engineering, research, writing, and film.<br>A collection of projects, working methods, and experiments.</p></section><figure class="home-street-sketch"><img src="${homeStreetSketch}" alt="River's hand-drawn sketch of buildings and a city street"></figure><section class="expertise-intro" aria-labelledby="expertise-heading"><p class="eyebrow">EXPERTISE / CAPABILITIES & PRACTICE</p><h2 id="expertise-heading">What I do.</h2><p>Approach, practical experience, and selected evidence across five fields.</p><nav class="jump-links" aria-label="Expertise fields">${expertise.map((e,i)=>`<a href="#home/${e.id}">0${i+1} ${escape(e.short)}</a>`).join('')}</nav></section></div><section class="expertise-list" lang="en" aria-label="Capabilities and practice">${expertise.map((e,i)=>`<article class="expertise-card${e.id === 'writing' ? ' expertise-card--linked' : ''}" id="${e.id}"><div class="field-heading"><p class="eyebrow">0${i+1} / FIELD</p><h3>${e.id === 'writing' ? `<a class="expertise-card-link" href="#writing">${escape(e.title)} <span aria-hidden="true">→</span></a>` : escape(e.title)}</h3><p>${escape(e.subtitle)}</p><div class="field-image field-image--${e.id}"><img src="${import.meta.env.BASE_URL}${escape(e.image)}" alt="${escape(e.imageAlt)}" loading="lazy" decoding="async"></div></div><div class="field-body"><div><h4>APPROACH</h4><p>${escape(e.approach)}</p></div><div><h4>PRACTICE</h4>${e.practice.split('\n\n').map(paragraph => `<p>${escape(paragraph).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</p>`).join('')}</div><div><h4>EVIDENCE</h4><p class="evidence">${i===0 ? `<a href="${escape(links.linkedin)}">LinkedIn ↗</a><a href="${escape(links.odysseyDemo)}">Odyssey Demo ↗</a><a href="${escape(links.odyssey)}">Odyssey Docs ↗</a>` : i===1 ? `<a href="${escape(links.odysseyMark)}">Odyssey Mark ↗</a><a href="${escape(links.figma)}">Odyssey UI · Figma ↗</a><a href="${escape(links.portfolioDesign)}">Portfolio · Design Walkthrough ↗</a>` : i===4 ? `<a href="${escape(links.preface)}">Preface | Short Film &#8599;</a><a href="${escape(links.costOfAttention)}">The Cost of Attention | Animation &#8599;</a><a href="${escape(links.films)}">YouTube Channel ↗</a>` : i===2 ? `<a href="${escape(links.research)}">Research ↗</a><a href="${escape(links.sstm)}">SSTM ↗</a><a href="${escape(links.ad)}">AD ↗</a>` : i===3 ? `<a href="${escape(links.medium)}">Medium ↗</a><a href="${escape(links.river)}">River — Writing Archive ↗</a>` : `<a href="${escape(links.odyssey)}">Odyssey Docs ↗</a><a href="${escape(links.odysseyDemo)}">Demo ↗</a>`}</p></div></div></article>`).join('')}</section>`;
   if (page === 'work') return workPage(projectId);
-  return `<section class="about-page" lang="en" aria-labelledby="about-heading">
-    <p class="about-kicker">River / About</p>
-    <div class="about-layout">
-      <figure class="about-figure">
-        <img class="about-poster" src="${import.meta.env.BASE_URL}images/meet-river-poster.png" alt="Meet River, a collage of ten looks from River's videos" width="960" height="1200" decoding="async">
-        <figcaption>All members of River's Studio.</figcaption>
-      </figure>
-      <div class="about-copy">
-        <h1 id="about-heading">Hi, I'm River.</h1>
-        <p>Software engineer, independent creator, and the person behind River's Studio.</p>
-        <p>I work across technology, literature, design and visual storytelling.</p>
-        <ul class="about-links">
-          <li><a href="${escape(links.linkedin)}">LinkedIn <span aria-hidden="true">&#8599;</span></a></li>
-          <li><a href="https://www.youtube.com/@riverriver4210">YouTube <span aria-hidden="true">&#8599;</span></a></li>
-          <li><a href="mailto:houliang008@gmail.com">Contact <span aria-hidden="true">&#8599;</span></a></li>
-        </ul>
-      </div>
-    </div>
-  </section>`;
+  return aboutPage();
 }
 
 function bindStudioNotice() {
