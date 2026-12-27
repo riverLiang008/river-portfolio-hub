@@ -147,7 +147,16 @@ function aboutPage(): string {
       </div>
       <div class="about-closing">${story.slice(-3).join('')}</div>
     </div>
-    <section class="about-contact" aria-labelledby="contact-heading">
+    ${contactBubble()}
+  </article>`;
+}
+
+function contactBubble(): string {
+  return `<div class="floating-contact">
+    <button class="contact-toggle" type="button" aria-controls="contact-body" aria-expanded="true" aria-label="Close contact">
+      <span aria-hidden="true">×</span>
+    </button>
+    <section class="about-contact" id="contact-body" aria-labelledby="contact-heading">
       <div class="about-signoff" aria-hidden="true"><span></span></div>
       <h2 id="contact-heading">Let's connect.</h2>
       <p>For collaborations, conversations, or just to say hello.</p>
@@ -156,7 +165,25 @@ function aboutPage(): string {
         <li>${iconLink({ label: 'Email', url: 'mailto:' + links.emails[0], icon: Mail })}</li>
       </ul>
     </section>
-  </article>`;
+  </div>`;
+}
+
+function bindFloatingContact() {
+  const widget = document.querySelector<HTMLElement>('.floating-contact');
+  const toggle = widget?.querySelector<HTMLButtonElement>('.contact-toggle');
+  if (!widget || !toggle) return;
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close contact' : 'Open contact');
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  widget.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.offsetWidth) {
+      setOpen(false);
+      toggle.focus({ preventScroll: true });
+    }
+  });
 }
 
 function content(page: Page, projectId?: string): string {
@@ -253,6 +280,7 @@ function render(focus = false) {
   const projectId = page === 'work' && sectionId === 'medium' ? 'the-cost-of-connection' : sectionId;
   document.title = `${page === 'work' ? 'River’s Studio' : labels[page]} — ${profile.name}`;
   document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : page === 'work' ? 'is-studio' : ''}"><header class="site-header"><a class="wordmark" href="#work"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="Main navigation">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page, projectId)}</main><footer lang="en">${page === 'work' ? '<p class="studio-copyright">&copy; 2026 River. All rights reserved.<br>River Studio is an independent creative and research initiative.</p>' : ''}<span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span></footer></div>`;
+  bindFloatingContact();
   if (page === 'work') {
     bindStudioNotice();
     bindWorkAlbum();

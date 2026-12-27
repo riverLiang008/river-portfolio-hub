@@ -719,3 +719,92 @@
   .about-closing { --inset: 24px; margin-inline: -24px; }
   .about-meta, .about-meta .eyebrow { font-size: 10px; }
 }
+
+/* The original contact section stays in the article flow on small screens. */
+.floating-contact { display: contents; }
+.contact-toggle { display: none; }
+
+@media (min-width: 1024px) and (min-height: 460px) {
+  .about-page {
+    --contact-width: clamp(220px, 17vw, 244px);
+    /* Use the existing right margin first, reserving the same space in both states. */
+    margin-right: max((100% - 968px) / 2, var(--contact-width) + 52px - (100vw - 100%) / 2);
+  }
+  .floating-contact {
+    display: block;
+    position: fixed;
+    z-index: 3;
+    right: 22px;
+    top: 65%;
+    transform: translateY(-50%);
+    width: var(--contact-width, 236px);
+    pointer-events: none;
+  }
+  .floating-contact .about-contact {
+    pointer-events: auto;
+    padding: 8px 12px 6px;
+    border-radius: 14px;
+    background: #fffdf7;
+    box-shadow: 0 4px 22px rgb(52 61 70 / 10%), 0 1px 4px rgb(52 61 70 / 6%);
+    font-size: 12px;
+    line-height: 1.35;
+    transform-origin: right center;
+    transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
+  }
+  .floating-contact .about-signoff { max-width: 112px; gap: 10px; margin: 0 auto 3px; }
+  .floating-contact .about-signoff span { width: 28px; }
+  .floating-contact h2 { font-size: 22px; margin-bottom: 3px; }
+  .floating-contact .about-links { margin-top: 3px; gap: 18px; }
+  .floating-contact .about-links a { min-height: 26px; gap: 4px; }
+  .floating-contact .about-links svg { width: 14px; height: 14px; }
+  .floating-contact .about-links .resource-arrow { width: 11px; height: 11px; }
+  .floating-contact .about-links a[href^="mailto:"]::after {
+    content: "↗" / "";
+    font-size: 11px;
+    opacity: .75;
+  }
+  .contact-toggle {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 18px/1 Arial, sans-serif;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .contact-toggle:hover { color: var(--accent); }
+  .contact-toggle:focus-visible { outline: 2px solid var(--accent); }
+  .contact-toggle[aria-expanded="false"] {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+  }
+  .contact-toggle[aria-expanded="false"] span { display: none; }
+  .contact-toggle[aria-expanded="false"]::before {
+    content: "";
+    width: 42px;
+    aspect-ratio: 640 / 502;
+    background: currentColor;
+    mask: url('./assets/studio-fox-mask.png') center / contain no-repeat;
+    animation: reveal-fox 200ms ease-out;
+  }
+  .contact-toggle[aria-expanded="false"] + .about-contact {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(.92);
+  }
+}
+@keyframes reveal-fox {
+  from { opacity: 0; transform: scale(.92); }
+}
