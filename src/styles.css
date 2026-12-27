@@ -330,6 +330,10 @@
   .studio-title h1 span, .work-copy h2 span, .writing-work h3 a, .category-tag {
     transition: color 250ms ease, text-shadow 250ms ease, background-color 250ms ease;
   }
+  .copy-glow { transition: text-shadow 250ms ease; }
+  .copy-glow:hover {
+    text-shadow: 0 0 3px rgb(86 157 255 / 35%), 0 0 8px rgb(62 117 255 / 32%);
+  }
   .studio-title h1 span:hover {
     text-shadow: 0 0 6px rgb(112 169 255 / 45%), 0 0 20px rgb(56 112 255 / 38%);
   }

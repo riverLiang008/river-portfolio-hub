@@ -43,7 +43,7 @@ function workPage(projectId?: string): string {
       </div>
       <div class="studio-mark" aria-hidden="true"></div>
       <div class="studio-intro">
-        <p class="intro">I’m River Liang. At my independent studio, I start with a question and explore it through engineering, design, writing, and film.</p>
+        <p class="intro copy-glow">I’m River Liang. At my independent studio, I start with a question and explore it through engineering, design, writing, and film.</p>
         <a href="#work/projects">Explore studio projects <span aria-hidden="true">↓</span></a>
       </div>
     </header>
@@ -55,7 +55,7 @@ function workPage(projectId?: string): string {
           <p class="work-category">${categoryTags(project.category)}</p>
           <h2 id="work-${project.id}"><span>${escape(project.title)}</span></h2>
           ${project.subtitle ? `<p class="work-subtitle"><em>${escape(project.subtitle)}</em></p>` : ''}
-          <div>${project.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>
+          <div class="copy-glow">${project.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>
           ${project.collections ? `<div class="work-links">
             <h3>Collections</h3>
             <ol class="work-essays" role="list">${project.collections.map((collection, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')} — </span>${escape(collection.title)}<br><em>${escape(collection.subtitle)}</em></li>`).join('')}</ol>
