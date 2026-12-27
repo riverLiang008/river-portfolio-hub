@@ -461,6 +461,9 @@
   gap: 10px 24px;
 }
 @container (min-width: 360px) {
+  .work-links--resources ul:has(> li:nth-child(2):last-child) {
+    grid-template-columns: 1.35fr minmax(max-content, 1fr);
+  }
   .work-links--resources ul:has(> li:nth-child(3)) {
     grid-template-columns: 1fr 1.12fr;
   }
