@@ -121,6 +121,10 @@ function aboutPage(): string {
     return '<p>' + text + '</p>';
   });
 
+  // Start the second column after short films, and keep the three closing paragraphs together.
+  const studioStart = 7;
+  const body = story.slice(0, -3);
+
   return `<article class="about-page" lang="en" aria-labelledby="about-heading">
     <header class="about-header">
       <div class="about-meta">
@@ -131,8 +135,17 @@ function aboutPage(): string {
       <p class="intro"><em>A note on how River's Studio came to be.</em></p>
     </header>
     <div class="about-story">
-      ${story.slice(0, -2).join('')}
-      <div class="about-closing">${story.slice(-2).join('')}</div>
+      <div class="about-columns">
+        <section>
+          <h2>01 / The Beginning</h2>
+          ${body.slice(0, studioStart).join('')}
+        </section>
+        <section>
+          <h2>02 / The Studio</h2>
+          ${body.slice(studioStart).join('')}
+        </section>
+      </div>
+      <div class="about-closing">${story.slice(-3).join('')}</div>
     </div>
     <section class="about-contact" aria-labelledby="contact-heading">
       <div class="about-signoff" aria-hidden="true"><span></span></div>

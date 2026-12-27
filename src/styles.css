@@ -577,8 +577,11 @@
 /* Studio journal */
 .about-page {
   --display-font: Georgia, "Times New Roman", serif;
+  margin-top: clamp(38px, 5vw, 72px);
+}
+.about-page, .about-contact {
   max-width: 708px;
-  margin: clamp(38px, 5vw, 72px) auto 0;
+  margin-inline: auto;
 }
 .about-header {
   padding-bottom: clamp(24px, 3vw, 36px);
@@ -610,11 +613,39 @@
 }
 .about-story {
   margin-top: clamp(28px, 3.5vw, 42px);
-  font-size: clamp(16px, 2.2vw, 18px);
-  line-height: 1.78;
+  font-size: 16px;
+  line-height: 1.75;
   text-wrap: pretty;
 }
-.about-story p + p { margin-top: 1.15em; }
+.about-columns {
+  display: grid;
+  gap: 36px;
+}
+.about-columns h2 {
+  margin-bottom: 12px;
+  color: #626b73;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.about-columns p:first-of-type { font-weight: 700; }
+.about-columns p + p { margin-top: 1em; }
+@media (min-width: 960px) {
+  .about-page { max-width: 968px; }
+  .about-columns {
+    grid-template-columns: minmax(0, 442fr) minmax(0, 470fr);
+    gap: 56px;
+  }
+  .about-columns section {
+    display: flex;
+    flex-direction: column;
+  }
+  .about-columns p + p {
+    margin-top: auto;
+    padding-top: .875em;
+  }
+}
 .about-story a {
   color: var(--accent);
   text-decoration: underline;
@@ -623,15 +654,18 @@
 .about-story a:hover { color: #245cff; }
 .about-closing {
   --inset: clamp(18px, 4vw, 40px);
-  margin: 1em calc(-1 * var(--inset)) 0;
+  margin-top: clamp(32px, 4vw, 48px);
   padding: var(--inset);
   background: #f2f1eb;
-  font: 400 clamp(21px, 3vw, 25px)/1.45 var(--display-font);
-  letter-spacing: -.015em;
+  line-height: 1.6;
   text-wrap: balance;
 }
 .about-story .keep-word { white-space: nowrap; }
-.about-closing p + p { margin-top: .7em; }
+.about-closing p + p {
+  margin-top: .7em;
+  font: 400 clamp(21px, 3vw, 25px)/1.45 var(--display-font);
+  letter-spacing: -.015em;
+}
 .about-contact {
   text-align: center;
   text-wrap: balance;
@@ -682,6 +716,6 @@
 }
 .about-links a:is(:hover, :focus-visible) { color: #245cff; }
 @media (max-width: 760px) {
-  .about-closing { --inset: 24px; }
+  .about-closing { --inset: 24px; margin-inline: -24px; }
   .about-meta, .about-meta .eyebrow { font-size: 10px; }
 }
