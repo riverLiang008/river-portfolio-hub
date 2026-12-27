@@ -1,3 +1,5 @@
+import { CodeXml, Layers, Monitor, Palette, PanelsTopLeft, Video } from 'lucide';
+
 export const work = {
   "works": [
     {
@@ -11,26 +13,32 @@ export const work = {
       ],
       "links": [
         {
+          "icon": Monitor,
           "label": "Interactive Demo",
           "url": "https://shiny-dawn-ff43.houliang008.workers.dev/"
         },
         {
+          "icon": Layers,
           "label": "Architecture & Design Documentation",
           "url": "https://riverliang008.github.io/odyssey-architecture/"
         },
         {
+          "icon": Palette,
           "label": "Mark Design",
           "url": "https://youtu.be/Fs4bXX7E8uM?si=wUtauLN1xVatVNlm"
         },
         {
+          "icon": PanelsTopLeft,
           "label": "UI Design",
           "url": "https://www.figma.com/design/P3EF9io2DhyhwkNYBVqB5Z/Odyssey-Design?node-id=1-2&t=pzBa6nCCO7sc3Juo-0"
         },
         {
+          "icon": CodeXml,
           "label": "Source Code",
           "url": "https://github.com/riverLiang008/odyssey"
         },
         {
+          "icon": Video,
           "label": "Video Series",
           "url": "https://youtube.com/playlist?list=PLBxMVZ4WVYXw&si=SyzUs3NaegOhYtuy"
         }

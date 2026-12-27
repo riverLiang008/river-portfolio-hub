@@ -451,6 +451,51 @@
 .work-links a:hover {
   text-decoration: underline;
 }
+
+/* Odyssey resources adapt to the space left beside the poster. */
+.work-links--resources {
+  container-type: inline-size;
+}
+.work-links--resources ul {
+  display: grid;
+  gap: 10px 24px;
+}
+@container (min-width: 360px) {
+  .work-links--resources ul {
+    grid-template-columns: 1fr 1.12fr;
+  }
+}
+.work-links--resources a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 32px;
+  color: #344f89;
+  line-height: 1.4;
+  transition: color 220ms ease;
+}
+.work-links--resources svg {
+  color: #687c96;
+  stroke-width: 1.8;
+  transition: color 220ms ease, transform 220ms ease;
+}
+.work-links--resources .resource-arrow {
+  opacity: .75;
+}
+.work-links--resources a:is(:hover, :focus-visible) {
+  color: #245cff;
+  text-decoration: none;
+}
+.work-links--resources a:is(:hover, :focus-visible) svg {
+  color: inherit;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-links--resources a:hover .resource-arrow {
+    transform: translate(2px, -2px);
+  }
+}
 @media(max-width:760px){.field-image{margin-top:18px}}
 
 .expertise-card--linked {

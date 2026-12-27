@@ -1,4 +1,5 @@
 import './styles.css';
+import { ArrowUpRight, createElement, type IconNode } from 'lucide';
 import homeStreetSketch from './assets/home-street-sketch.png';
 import { expertise } from './data/expertise';
 import { writing } from './data/writing';
@@ -17,6 +18,18 @@ function categoryTags(metadata: string): string {
     // Publication years in the writing archive are not categories.
     return /^\d{4}$/.test(label) ? escape(label) : `<span class="category-tag">${escape(label)}</span>`;
   }).join(' ');
+}
+
+function projectLink(link: { label: string; url?: string; icon?: IconNode }): string {
+  const label = escape(link.label);
+  if (!link.url) return label;
+
+  const href = escape(link.url);
+  if (!link.icon) return `<a href="${href}">${label} <span aria-hidden="true">&#8599;</span></a>`;
+
+  const icon = createElement(link.icon, { 'aria-hidden': 'true', width: 17, height: 17 });
+  const arrow = createElement(ArrowUpRight, { 'aria-hidden': 'true', width: 13, height: 13, class: 'resource-arrow' });
+  return `<a href="${href}">${icon.outerHTML}<span>${label}</span>${arrow.outerHTML}</a>`;
 }
 
 function workPage(projectId?: string): string {
@@ -60,9 +73,9 @@ function workPage(projectId?: string): string {
             <h3>Collections</h3>
             <ol class="work-essays" role="list">${project.collections.map((collection, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')} — </span>${escape(collection.title)}<br><em>${escape(collection.subtitle)}</em></li>`).join('')}</ol>
           </div>` : ''}
-          <div class="work-links">
+          <div class="work-links${project.id === 'odyssey' ? ' work-links--resources' : ''}">
             <h3>Links</h3>
-            <ul class="evidence">${project.links.map(link => `<li>${link.url ? `<a href="${escape(link.url)}">${escape(link.label)} <span aria-hidden="true">&#8599;</span></a>` : escape(link.label)}</li>`).join('')}</ul>
+            <ul class="evidence">${project.links.map(link => `<li>${projectLink(link)}</li>`).join('')}</ul>
           </div>
         </div>
       </article>`).join('')}
