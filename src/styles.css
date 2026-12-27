@@ -340,7 +340,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .studio-title h1 span, .work-copy h2 span, .writing-work h3 a, .category-tag {
+  .studio-title h1 span, .work-copy h2 span, .about-header h1 span, .writing-work h3 a, .category-tag {
     transition: color 250ms ease, text-shadow 250ms ease, background-color 250ms ease;
   }
   .copy-accent { transition: color 250ms ease; }
@@ -348,7 +348,7 @@
   .studio-title h1 span:hover {
     text-shadow: 0 0 6px rgb(112 169 255 / 45%), 0 0 20px rgb(56 112 255 / 38%);
   }
-  .work-copy h2 span:hover, .writing-work h3 a:hover {
+  .work-copy h2 span:hover, .about-header h1 span:hover, .writing-work h3 a:hover {
     color: var(--accent);
     text-shadow: 0 0 12px rgb(64 110 255 / 20%);
   }
@@ -577,6 +577,7 @@
 /* Studio journal */
 .about-page {
   --display-font: Georgia, "Times New Roman", serif;
+  --heading-gap: clamp(22px, 2.6vw, 34px);
   margin-top: clamp(38px, 5vw, 72px);
 }
 .about-page, .about-contact {
@@ -599,12 +600,14 @@
 }
 .about-meta span { margin-inline: .85em; }
 .about-header h1 {
-  margin: clamp(22px, 2.6vw, 34px) 0 14px;
+  margin: var(--heading-gap) 0 14px;
+  scroll-margin-top: 64px;
+  color: var(--accent);
   font: 400 clamp(40px, 7.3vw, 59px)/1.08 var(--display-font);
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-.about-header h1 span { color: var(--accent); }
+.about-year-track { display: none; }
 .about-header .intro {
   color: #626b73;
   font-size: clamp(16px, 2.3vw, 19px);
@@ -726,9 +729,45 @@
 
 @media (min-width: 1024px) and (min-height: 460px) {
   .about-page {
+    position: relative;
     --contact-width: clamp(220px, 17vw, 244px);
-    /* Use the existing right margin first, reserving the same space in both states. */
-    margin-right: max((100% - 968px) / 2, var(--contact-width) + 52px - (100vw - 100%) / 2);
+    /* Count the shell's outer space towards both gutters before reserving more. */
+    --outer-space: calc((100vw - 100%) / 2);
+    --contact-space: max((100% - 968px) / 2, var(--contact-width) + 52px - var(--outer-space));
+    margin-right: var(--contact-space);
+    margin-left: max(136px - var(--outer-space), 100% - 968px - var(--contact-space));
+  }
+  .about-year-track {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    right: calc(100% + clamp(26px, 20vw - 250px, 64px));
+    /* Align the 44px control with the title below the metadata row. */
+    padding-top: calc(var(--heading-gap) + 26px);
+  }
+  .about-years {
+    position: sticky;
+    top: 74px;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .about-years button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: 500 38px/44px var(--display-font);
+    letter-spacing: -.035em;
+    cursor: pointer;
+  }
+  .about-years button[aria-current="location"] { color: var(--accent); }
+  .about-years button:hover { color: #245cff; }
+  .about-years button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .about-years::after {
+    content: "";
+    width: 1px;
+    height: clamp(88px, 17vh, 180px);
+    background: linear-gradient(rgb(64 94 196 / 42%), transparent);
   }
   .floating-contact {
     display: block;

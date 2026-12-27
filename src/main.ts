@@ -126,12 +126,17 @@ function aboutPage(): string {
   const body = story.slice(0, -3);
 
   return `<article class="about-page" lang="en" aria-labelledby="about-heading">
+    <div class="about-year-track">
+      <nav class="about-years" aria-label="About by year">
+        <button type="button" aria-controls="about-heading" aria-current="location">2026</button>
+      </nav>
+    </div>
     <header class="about-header">
       <div class="about-meta">
         <p class="eyebrow">RIVER / ABOUT</p>
         <p><time datetime="2026-12">DECEMBER 2026</time><span aria-hidden="true">·</span>EST. 2026</p>
       </div>
-      <h1 id="about-heading">${title}<span>.</span></h1>
+      <h1 id="about-heading" tabindex="-1"><span>${title}.</span></h1>
       <p class="intro"><em>A note on how River's Studio came to be.</em></p>
     </header>
     <div class="about-story">
@@ -149,6 +154,20 @@ function aboutPage(): string {
     </div>
     ${contactBubble()}
   </article>`;
+}
+
+function bindAboutYears() {
+  document.querySelectorAll<HTMLButtonElement>('.about-years button').forEach(button => {
+    button.addEventListener('click', () => {
+      const heading = document.getElementById(button.getAttribute('aria-controls')!);
+      if (!heading) return;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        block: 'start',
+      });
+    });
+  });
 }
 
 function contactBubble(): string {
@@ -281,6 +300,7 @@ function render(focus = false) {
   document.title = `${page === 'work' ? 'River’s Studio' : labels[page]} — ${profile.name}`;
   document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<div class="shell ${page === 'home' ? 'is-home' : page === 'work' ? 'is-studio' : ''}"><header class="site-header"><a class="wordmark" href="#work"><span class="avatar"><img src="${import.meta.env.BASE_URL}avatar.jpg" alt="" width="44" height="44" decoding="async"></span><span>${escape(profile.name)}</span></a><nav aria-label="Main navigation">${pages.filter(p => p !== 'home' && p !== 'writing').map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${labels[p]}</a>`).join('')}<span aria-hidden="true">↗</span></nav></header><main id="main" tabindex="-1">${content(page, projectId)}</main><footer lang="en">${page === 'work' ? '<p class="studio-copyright">&copy; 2026 River. All rights reserved.<br>River Studio is an independent creative and research initiative.</p>' : ''}<span>${escape(profile.name)} / <a href="#about">ABOUT ↗</a></span></footer></div>`;
   bindFloatingContact();
+  if (page === 'about') bindAboutYears();
   if (page === 'work') {
     bindStudioNotice();
     bindWorkAlbum();
