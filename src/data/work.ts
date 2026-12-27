@@ -27,7 +27,7 @@ export const work = {
         {
           "icon": Palette,
           "label": "Mark Design",
-          "url": "https://youtu.be/Fs4bXX7E8uM?si=wUtauLN1xVatVNlm"
+          "url": "https://riverliang008.github.io/odyssey-architecture/design-evolution/odyssey-mark"
         },
         {
           "icon": PanelsTopLeft,
