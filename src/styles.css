@@ -330,10 +330,8 @@
   .studio-title h1 span, .work-copy h2 span, .writing-work h3 a, .category-tag {
     transition: color 250ms ease, text-shadow 250ms ease, background-color 250ms ease;
   }
-  .copy-glow { transition: text-shadow 250ms ease; }
-  .copy-glow:hover {
-    text-shadow: 0 0 3px rgb(86 157 255 / 35%), 0 0 8px rgb(62 117 255 / 32%);
-  }
+  .copy-accent { transition: color 250ms ease; }
+  .copy-accent:hover { color: var(--accent); }
   .studio-title h1 span:hover {
     text-shadow: 0 0 6px rgb(112 169 255 / 45%), 0 0 20px rgb(56 112 255 / 38%);
   }
@@ -370,6 +368,12 @@
   }
 }
 @media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .studio-title h1 span {
+    display: inline-block;
+    transform-origin: left center;
+    transition: transform 320ms ease, text-shadow 320ms ease;
+  }
+  .studio-title h1 span:hover,
   .studio-mark:hover::before { transform: scale(1.03); }
 }
 .work-controls { justify-content: space-between; gap: 8px; margin-top: 24px; }
