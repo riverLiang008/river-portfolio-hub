@@ -1,4 +1,6 @@
-import { CodeXml, Layers, Monitor, Palette, PanelsTopLeft, Video } from 'lucide';
+import {
+  BookOpen, Clapperboard, CodeXml, Film, Globe, Layers, Monitor, Newspaper, Palette, PanelsTopLeft, Video,
+} from 'lucide';
 
 export const work = {
   "works": [
@@ -55,12 +57,9 @@ export const work = {
         "Drawing on personal experience, literature, technology, and social observation, these essays explore how individuals understand the world, relate to others, and gradually become themselves.",
         "Rather than following a fixed disciplinary framework, the collection remains open to different questions, perspectives, and forms of inquiry."
       ],
-      "collections": [
-        { "title": "The Cost of Connection", "subtitle": "On Need, Attention, and Love" },
-        { "title": "On Living and Becoming", "subtitle": "On Experience, Time, and Freedom" }
-      ],
       "links": [
         {
+          "icon": Newspaper,
           "label": "Read on Medium",
           "url": "https://medium.com/@houliang008/lists"
         }
@@ -77,10 +76,12 @@ export const work = {
       ],
       "links": [
         {
+          "icon": Globe,
           "label": "Worldbuilding Documentation",
           "url": "https://medium.com/@houliang008/planet-gigi-gigi-33f63c9655f1"
         },
         {
+          "icon": Video,
           "label": "Animation Series",
           "url": "https://youtube.com/playlist?list=PLORVecO4nZ4E&si=t8qhWJel_6W-9jER"
         }
@@ -97,6 +98,7 @@ export const work = {
       ],
       "links": [
         {
+          "icon": Clapperboard,
           "label": "Selected Films & Behind the Scenes",
           "url": "https://youtu.be/y1BpnuOXIq0?si=j3JOkM0mfyKQF0NE"
         }
@@ -113,6 +115,7 @@ export const work = {
       ],
       "links": [
         {
+          "icon": Film,
           "label": "Documentary Series",
           "url": "https://youtube.com/playlist?list=PLcopdrb0fj8s&si=I3kg3XmActkEuzPF"
         }
@@ -129,6 +132,7 @@ export const work = {
       ],
       "links": [
         {
+          "icon": BookOpen,
           "label": "Writing Collection",
           "url": "https://riverliang008.github.io/river-writings/en/"
         }

@@ -20,13 +20,11 @@ function categoryTags(metadata: string): string {
   }).join(' ');
 }
 
-function projectLink(link: { label: string; url?: string; icon?: IconNode }): string {
+function projectLink(link: { label: string; url?: string; icon: IconNode }): string {
   const label = escape(link.label);
   if (!link.url) return label;
 
   const href = escape(link.url);
-  if (!link.icon) return `<a href="${href}">${label} <span aria-hidden="true">&#8599;</span></a>`;
-
   const icon = createElement(link.icon, { 'aria-hidden': 'true', width: 17, height: 17 });
   const arrow = createElement(ArrowUpRight, { 'aria-hidden': 'true', width: 13, height: 13, class: 'resource-arrow' });
   return `<a href="${href}">${icon.outerHTML}<span>${label}</span>${arrow.outerHTML}</a>`;
@@ -69,11 +67,7 @@ function workPage(projectId?: string): string {
           <h2 id="work-${project.id}"><span>${escape(project.title)}</span></h2>
           ${project.subtitle ? `<p class="work-subtitle"><em>${escape(project.subtitle)}</em></p>` : ''}
           <div class="copy-accent">${project.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>
-          ${project.collections ? `<div class="work-links">
-            <h3>Collections</h3>
-            <ol class="work-essays" role="list">${project.collections.map((collection, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')} — </span>${escape(collection.title)}<br><em>${escape(collection.subtitle)}</em></li>`).join('')}</ol>
-          </div>` : ''}
-          <div class="work-links${project.id === 'odyssey' ? ' work-links--resources' : ''}">
+          <div class="work-links work-links--resources">
             <h3>Links</h3>
             <ul class="evidence">${project.links.map(link => `<li>${projectLink(link)}</li>`).join('')}</ul>
           </div>
