@@ -173,8 +173,18 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(to right, #d6d8d6 var(--studio-split), var(--ink) var(--studio-split));
-  mask: url('./assets/studio-fox-mask.png') 52% 57% / var(--studio-mark-size) auto no-repeat;
+  --mark-x: 52%;
+  --mark-y: 57%;
+  pointer-events: none;
+}
+.studio-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background: linear-gradient(currentColor, currentColor),
+    linear-gradient(to right, #d6d8d6 var(--studio-split), var(--ink) var(--studio-split));
+  mask: url('./assets/studio-fox-mask.png') var(--mark-x) var(--mark-y) / var(--studio-mark-size) auto no-repeat;
 }
 .studio-intro .intro {
   color: #626b73;
@@ -249,7 +259,8 @@
   .studio-mark {
     inset: 0 0 auto;
     height: 320px;
-    mask-position: 66% 86%;
+    --mark-x: 66%;
+    --mark-y: 86%;
   }
   .studio-intro {
     padding: 24px var(--studio-gutter) 0;
@@ -300,7 +311,54 @@
 }
 .work-copy h2 { font-size: clamp(28px, 3.5vw, 48px); line-height: 1.1; }
 .work-copy p + p { margin-top: 0.75em; }
-.work-category, .work-subtitle { color: var(--muted); }
+.work-subtitle { color: var(--muted); }
+.work-category, .writing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.category-tag {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background-color: #e6edff;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio-title h1 span, .work-copy h2 span, .writing-work h3 a, .category-tag {
+    transition: color 250ms ease, text-shadow 250ms ease, background-color 250ms ease;
+  }
+  .studio-title h1 span:hover {
+    text-shadow: 0 0 6px rgb(112 169 255 / 45%), 0 0 20px rgb(56 112 255 / 38%);
+  }
+  .work-copy h2 span:hover, .writing-work h3 a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 12px rgb(64 110 255 / 20%);
+  }
+  .category-tag:hover { background-color: #d6e3ff; }
+}
+
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  /* Match the PNG bounds without making the full-width mask a hover target. */
+  .studio-mark::after {
+    content: "";
+    position: absolute;
+    left: var(--mark-x);
+    top: var(--mark-y);
+    translate: calc(-1 * var(--mark-x)) calc(-1 * var(--mark-y));
+    width: var(--studio-mark-size);
+    aspect-ratio: 640 / 502;
+    pointer-events: auto;
+  }
+  .studio-mark { transition: filter 320ms ease; }
+  .studio-mark::before { transition: color 320ms ease; }
+  .studio-mark:hover { filter: drop-shadow(0 0 5px rgb(62 117 255 / 28%)); }
+  .studio-mark:hover::before { color: #497bfa; }
+}
 .work-controls { justify-content: space-between; gap: 8px; margin-top: 24px; }
 .work-controls button { font: inherit; color: var(--ink); cursor: pointer; }
 .work-controls > button {

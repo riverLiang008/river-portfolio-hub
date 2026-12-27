@@ -11,6 +11,14 @@ type Page = typeof pages[number];
 const labels: Record<Page, string> = { home: 'Home', work: 'Studio', about: 'About', writing: writing.title };
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
+function categoryTags(metadata: string): string {
+  return metadata.split('·').map(part => {
+    const label = part.trim();
+    // Publication years in the writing archive are not categories.
+    return /^\d{4}$/.test(label) ? escape(label) : `<span class="category-tag">${escape(label)}</span>`;
+  }).join(' ');
+}
+
 function workPage(projectId?: string): string {
   const selected = work.works.some(project => project.id === projectId) ? projectId : work.works[0].id;
   return `<section class="work-page" lang="en" aria-labelledby="work-heading">
@@ -27,7 +35,7 @@ function workPage(projectId?: string): string {
       </div>
       <div class="studio-title">
         <p class="eyebrow">INDEPENDENT STUDIO</p>
-        <h1 id="work-heading">River’s Studio</h1>
+        <h1 id="work-heading"><span>River’s Studio</span></h1>
         <div class="studio-positioning">
           <p><em>Serious thinking. Free exploration. Playful expression.</em></p>
           <p lang="zh-CN">严肃的思想，自由的探索，轻盈的表达。</p>
@@ -44,8 +52,8 @@ function workPage(projectId?: string): string {
       ${work.works.map(project => `<article class="work-spread" id="${project.id}" aria-labelledby="work-${project.id}" ${project.id === selected ? 'data-current' : 'inert'}>
         <figure class="work-art"><img src="${import.meta.env.BASE_URL}${escape(project.image)}" alt="" decoding="async"></figure>
         <div class="work-copy">
-          <p class="work-category">${escape(project.category)}</p>
-          <h2 id="work-${project.id}">${escape(project.title)}</h2>
+          <p class="work-category">${categoryTags(project.category)}</p>
+          <h2 id="work-${project.id}"><span>${escape(project.title)}</span></h2>
           ${project.subtitle ? `<p class="work-subtitle"><em>${escape(project.subtitle)}</em></p>` : ''}
           <div>${project.paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div>
           ${project.collections ? `<div class="work-links">
@@ -81,7 +89,7 @@ function writingPage(): string {
       <h2 class="eyebrow" id="selected-writing">${escape(writing.worksHeading)}</h2>
       ${writing.works.map(work => `<article class="writing-work">
         <h3><a href="${escape(work.url)}">${escape(work.title)} <span aria-hidden="true">↗</span></a></h3>
-        <p class="writing-meta">${escape(work.metadata)}</p>
+        <p class="writing-meta">${categoryTags(work.metadata)}</p>
         <p class="project-description">${escape(work.description)}</p>
       </article>`).join('')}
     </section>
